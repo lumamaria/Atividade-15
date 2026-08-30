@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Autores{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="titulo-pagina">
+
+        <h1>Autores</h1>
+
+        <p>
+            Lista de autores cadastrados na biblioteca.
+        </p>
+
+    </div>
+
+    <div class="grid">
+
+        {% for autor in autores %}
+
+            <div class="card">
+
+                <h2>{{ autor.nome }}</h2>
+
+                <p>
+                    <strong>E-mail:</strong>
+                    {{ autor.email }}
+                </p>
+
+                <p>
+                    <strong>Ano de nascimento:</strong>
+                    {{ autor.ano_nascimento }}
+                </p>
+
+                <a
+                    class="botao"
+                    href="{% url 'detalhes_autor' autor.id %}"
+                >
+                    Ver detalhes
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p class="vazio">
+                Nenhum autor cadastrado.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
